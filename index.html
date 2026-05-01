@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Queen's Gambit — Chess Opening Guide</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <span class="hero-label">Chess Opening Guide</span>
+      <h1 class="hero-title">The Queen's<br><em>Gambit</em></h1>
+      <p class="hero-sub">One of chess's most powerful and time-tested openings — a pawn sacrifice designed to seize the center and dominate the board.</p>
+      <a href="#overview" class="btn-primary">Explore the Opening ↓</a>
+    </div>
+    <div class="hero-board-preview">
+      <div class="mini-board" id="heroBoardPreview"></div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="section overview-section">
+    <div class="container">
+      <div class="section-label">What is it?</div>
+      <h2 class="section-title">Understanding the Queen's Gambit</h2>
+      <div class="overview-grid">
+        <div class="overview-text">
+          <p>The <strong>Queen's Gambit</strong> is one of the oldest and most respected chess openings, dating back to the 15th century. It begins with White offering a pawn on the queenside — not to lose material, but to gain a commanding presence in the center.</p>
+          <p>Despite the word "gambit," White isn't truly sacrificing the pawn. If Black captures it, White has multiple ways to reclaim it while gaining a lasting positional advantage. It is a <em>positional</em> opening that rewards strategic thinking over sharp tactics.</p>
+          <div class="moves-display">
+            <span class="move-badge">1. d4</span>
+            <span class="move-arrow">→</span>
+            <span class="move-badge">1... d5</span>
+            <span class="move-arrow">→</span>
+            <span class="move-badge">2. c4</span>
+          </div>
+        </div>
+        <div class="overview-stats">
+          <div class="stat-card">
+            <div class="stat-icon">♛</div>
+            <div class="stat-val">15th</div>
+            <div class="stat-desc">Century Origin</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">♟</div>
+            <div class="stat-val">d4 d5 c4</div>
+            <div class="stat-desc">Core Move Order</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">♚</div>
+            <div class="stat-val">Top 3</div>
+            <div class="stat-desc">Most Played Openings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY USE IT -->
+  <section class="section why-section">
+    <div class="container">
+      <div class="section-label">Strategy</div>
+      <h2 class="section-title">Why Play the Queen's Gambit?</h2>
+      <div class="why-grid">
+        <div class="why-card benefit">
+          <div class="why-card-header">
+            <span class="why-icon">✦</span>
+            <h3>Benefits</h3>
+          </div>
+          <ul>
+            <li><strong>Center Control:</strong> White gains strong central presence with pawns on d4 and (potentially) c4, restricting Black's options.</li>
+            <li><strong>Active Development:</strong> The opening naturally leads to rapid piece development for bishops, knights, and the queen.</li>
+            <li><strong>Positional Pressure:</strong> Even if Black declines, White maintains a slight but lasting spatial advantage.</li>
+            <li><strong>Versatility:</strong> Leads to many well-studied variations, giving White flexibility to choose the type of game.</li>
+            <li><strong>Endgame Strength:</strong> The resulting pawn structures often favor White in the endgame.</li>
+          </ul>
+        </div>
+        <div class="why-card consequence">
+          <div class="why-card-header">
+            <span class="why-icon">⚠</span>
+            <h3>Considerations</h3>
+          </div>
+          <ul>
+            <li><strong>Deep Theory:</strong> Many sharp, well-analyzed lines require significant study to navigate confidently.</li>
+            <li><strong>Black's Counterplay:</strong> The Nimzo-Indian and Grünfeld defenses can give Black dynamic counterattacking chances.</li>
+            <li><strong>Patient Approach:</strong> It suits players who prefer slow, positional chess — not ideal for those who love sharp tactics.</li>
+            <li><strong>Pawn Structure Risk:</strong> Accepting the gambit can lead to complex positions if White isn't careful with recovery.</li>
+            <li><strong>Preparation Required:</strong> Against well-prepared opponents, White must know many defensive ideas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BOARD -->
+  <section id="moves" class="section board-section">
+    <div class="container">
+      <div class="section-label">Interactive</div>
+      <h2 class="section-title">Move by Move</h2>
+      <p class="section-intro">Step through the Queen's Gambit move by move. Use the navigation below to see how the position evolves.</p>
+
+      <!-- VARIATION TABS -->
+      <div class="variation-tabs">
+        <button class="tab-btn active" data-variation="main">Main Line</button>
+        <button class="tab-btn" data-variation="accepted">QGA — Accepted</button>
+        <button class="tab-btn" data-variation="declined">QGD — Declined</button>
+        <button class="tab-btn" data-variation="slav">Slav Defense</button>
+      </div>
+
+      <div class="board-layout">
+        <!-- CHESSBOARD -->
+        <div class="board-wrapper">
+          <div class="board-coords-left" id="rankLabels"></div>
+          <div class="chessboard" id="chessboard"></div>
+          <div class="board-coords-bottom" id="fileLabels"></div>
+        </div>
+
+        <!-- MOVE INFO PANEL -->
+        <div class="move-panel">
+          <div class="variation-title" id="variationTitle">Queen's Gambit — Main Line</div>
+          <div class="move-list" id="moveList"></div>
+          <div class="move-detail">
+            <div class="move-number-display" id="currentMoveLabel">Starting Position</div>
+            <p class="move-explanation" id="moveExplanation">The starting position. White will begin with a strong center pawn move.</p>
+          </div>
+          <div class="board-controls">
+            <button class="ctrl-btn" id="btnStart" title="Start">⏮</button>
+            <button class="ctrl-btn" id="btnPrev" title="Previous">◀</button>
+            <button class="ctrl-btn" id="btnNext" title="Next">▶</button>
+            <button class="ctrl-btn" id="btnEnd" title="End">⏭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIATIONS OVERVIEW -->
+  <section class="section variations-section">
+    <div class="container">
+      <div class="section-label">Variations</div>
+      <h2 class="section-title">Key Variations Explained</h2>
+      <div class="variations-grid">
+        <div class="var-card">
+          <div class="var-moves">1.d4 d5 2.c4 dxc4</div>
+          <h3>Queen's Gambit Accepted (QGA)</h3>
+          <p>Black accepts the pawn sacrifice. White gains a strong center with pawns on d4 and e4, while Black hopes to use the extra pawn to create counterplay. White usually regains the pawn with advantage.</p>
+          <div class="var-tag">Sharp &amp; Dynamic</div>
+        </div>
+        <div class="var-card">
+          <div class="var-moves">1.d4 d5 2.c4 e6</div>
+          <h3>Queen's Gambit Declined (QGD)</h3>
+          <p>Black declines, reinforcing the center. This leads to a solid, strategic battle. Black's light-squared bishop can become passive — a key theme White will exploit throughout the game.</p>
+          <div class="var-tag">Solid &amp; Classical</div>
+        </div>
+        <div class="var-card">
+          <div class="var-moves">1.d4 d5 2.c4 c6</div>
+          <h3>Slav Defense</h3>
+          <p>Black supports the d5 pawn with c6, keeping the light-squared bishop free. One of the soundest responses to the Queen's Gambit, giving Black active play without weakening the pawn structure.</p>
+          <div class="var-tag">Solid &amp; Active</div>
+        </div>
+        <div class="var-card">
+          <div class="var-moves">1.d4 Nf6 2.c4 g6</div>
+          <h3>Grünfeld Defense</h3>
+          <p>Black allows White a big center, then attacks it with pieces and ...d5. A hyper-modern approach beloved by elite players like Kasparov and Kramnik. Creates imbalanced, double-edged positions.</p>
+          <div class="var-tag">Counter-Attacking</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo">♛</div>
+      <p>The Queen's Gambit — A Chess Opening Guide</p>
+      <p class="footer-sub">Designed to help players of all levels understand one of chess's greatest openings.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
